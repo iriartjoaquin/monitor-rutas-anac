@@ -25,7 +25,7 @@ y mirando la página en el navegador.
 - **ANAC, aterrizajes y despegues** (datos.gob.ar): se usa para separar JetSMART Argentina de JetSMART Chile
   (`jetsmart_operador.csv`) y para controlar SINTA. Coinciden con menos de 1% de diferencia por mes. En ANAC, cada vuelo de cabotaje
   aparece dos veces (despegue y aterrizaje).
-- **Agente mensual**: `.github/workflows/actualizar_datos.yml` corre del 10 al 20 de cada mes. Baja los datos nuevos, actualiza
+- **Agente mensual**: `.github/workflows/actualizar_datos.yml` corre todos los días del 10 al 28 de cada mes. Baja los datos nuevos, actualiza
   `novedades.json` y abre un issue "✈️ Qué cambió en …", que GitHub manda por mail al dueño del repositorio (un aviso por mes).
 - **Regla**: la página nunca inventa ni simula datos. Si no hay base, muestra un error.
 

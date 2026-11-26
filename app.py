@@ -217,7 +217,7 @@ def mostrar_metodologia(f_desde_base, f_hasta_base):
 **Fuente de los datos.** Estadísticas oficiales de conectividad aérea del Ministerio de Turismo (SINTA, Dirección de Mercados y Estadística),
 elaboradas a partir de los registros de movimientos de vuelos de la ANAC. Esta página muestra únicamente **vuelos de cabotaje** y no genera ni
 estima datos propios. Cobertura cargada: del **{f_desde_base.strftime('%d/%m/%Y')}** al **{f_hasta_base.strftime('%d/%m/%Y')}**.
-La base se revisa automáticamente entre el 10 y el 20 de cada mes; la fuente puede corregir datos de meses anteriores.
+La base se revisa automáticamente entre el 10 y el 28 de cada mes; la fuente puede corregir datos de meses anteriores.
 
 **Indicadores**
 - **Vuelos / frecuencias:** cantidad de vuelos operados. En los rankings de destinos, vuelos que llegan a ese destino.

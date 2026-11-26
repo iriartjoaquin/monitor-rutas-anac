@@ -2,9 +2,10 @@ name: Actualizar datos de conectividad aérea
 
 on:
   schedule:
-    # Todos los días del 10 al 20 de cada mes, 09:00 hora de Argentina (12:00 UTC).
-    # SINTA/ANAC suelen publicar entre el 10 y el 15; los días extra son margen.
-    - cron: '0 12 10-20 * *'
+    # Todos los días del 10 al 28 de cada mes, 09:00 hora de Argentina (12:00 UTC).
+    # SINTA/ANAC suelen publicar entre el 10 y el 15, pero a veces se atrasan (octubre de 2026 salió después del 24).
+    # Una vez bajado el mes, los días que quedan son un chequeo liviano que no descarga nada.
+    - cron: '0 12 10-28 * *'
   workflow_dispatch:
     inputs:
       forzar:
