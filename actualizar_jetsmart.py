@@ -19,6 +19,7 @@ import io
 import json
 import os
 import sys
+import time
 import urllib.request
 import zipfile
 from datetime import date
@@ -27,6 +28,7 @@ SALIDA = "jetsmart_operador.csv"
 ZIP_INTERNACIONAL = "internacional_america.zip"
 PAQUETE = "aterrizajes-y-despegues-procesados-por-la-administracion-nacional-de-aviacion-civil-anac"
 API = f"https://datos.gob.ar/api/3/action/package_show?id={PAQUETE}"
+API_TRANSPORTE = f"https://datos.transporte.gob.ar/api/3/action/package_show?id={PAQUETE}"
 PRIMER_ANIO = 2019
 EMPRESAS = {"JETSMART AIRLINES S.A.": "ar", "JETSMART AIRLINES SPA": "cl"}
 MESES = {"Enero": 1, "Febrero": 2, "Marzo": 3, "Abril": 4, "Mayo": 5, "Junio": 6, "Julio": 7,
@@ -81,10 +83,25 @@ def ultimo_mes_referencia():
     return max(meses) if meses else None
 
 
+def _leer_api():
+    """Lista de archivos de ANAC. datos.gob.ar a veces falla desde GitHub (500/404): se reintenta y, si sigue
+    fallando, se pregunta al portal de Transporte, que publica el mismo conjunto de datos."""
+    ultimo_error = None
+    for url in (API, API_TRANSPORTE):
+        for intento in range(3):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "monitor-rutas-anac"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    return json.load(r)
+            except Exception as e:  # noqa: BLE001
+                ultimo_error = e
+                print(f"Falló {url} (intento {intento + 1}): {e}")
+                time.sleep(10)
+    raise ultimo_error
+
+
 def recursos_por_anio():
-    req = urllib.request.Request(API, headers={"User-Agent": "monitor-rutas-anac"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        datos = json.load(r)
+    datos = _leer_api()
     salida = {}
     for rec in datos["result"]["resources"]:
         nombre = rec.get("name", "")
