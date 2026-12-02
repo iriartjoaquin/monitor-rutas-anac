@@ -722,3 +722,20 @@ anio,mes,sigla_arg,ciudad,vuelos_ar,vuelos_cl
 2026,9,IGR,Montevideo,1,0
 2026,9,MDZ,Río de Janeiro,0,16
 2026,9,MDZ,Santiago,0,53
+2026,10,AEP,Asunción,61,0
+2026,10,AEP,Florianópolis,34,0
+2026,10,AEP,Lima,4,61
+2026,10,AEP,Natal,46,0
+2026,10,AEP,Recife,61,0
+2026,10,AEP,Río de Janeiro,112,0
+2026,10,AEP,Santiago,64,69
+2026,10,AEP,São Paulo,1,0
+2026,10,COR,Río de Janeiro,26,0
+2026,10,COR,São Paulo,1,0
+2026,10,EZE,Asunción,1,0
+2026,10,EZE,Lima,1,0
+2026,10,EZE,Río de Janeiro,41,0
+2026,10,EZE,Santiago,6,27
+2026,10,EZE,São Paulo,1,0
+2026,10,MDZ,Río de Janeiro,0,19
+2026,10,MDZ,Santiago,0,36
