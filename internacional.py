@@ -423,17 +423,23 @@ NIVELES = {"Ciudad ⇄ ciudad (mercado)": 'ruta_mercado', "Aeropuerto argentino 
            "Aeropuerto ⇄ aeropuerto": 'ruta_aeropuerto'}
 
 
-def _describir(a):
-    """Texto corto de lo que se está mostrando."""
-    partes = ["Toda América"] if a['todo'] else [", ".join(a['regiones'] + a['paises'] + a['aeropuertos']) or "Toda América"]
+def lista_o_cantidad(items, plural, corto, maximo=3):
+    """La lista separada por comas o, en la versión corta y si son muchos, solo cuántos son (la usan las dos secciones)."""
+    return f"{len(items)} {plural}" if corto and len(items) > maximo else ", ".join(items)
+
+
+def _describir(a, corto=False):
+    """Texto de lo que se está mostrando (corto: las listas largas se resumen en una cantidad)."""
+    lugares = a['regiones'] + a['paises'] + a['aeropuertos']
+    partes = ["Toda América"] if a['todo'] or not lugares else [lista_o_cantidad(lugares, "lugares elegidos", corto)]
     partes += [", ".join(a['grupos'])] if a['grupos'] else []
-    partes += [", ".join(a['aerolineas'])] if a['aerolineas'] else []
+    partes += [lista_o_cantidad(a['aerolineas'], "aerolíneas", corto)] if a['aerolineas'] else []
     partes.append(f"{a['desde'].strftime('%d/%m/%Y')} al {a['hasta'].strftime('%d/%m/%Y')}")
     return " · ".join(partes)
 
 
 @st.fragment
-def _panel_filtros(df, f_min, f_max, def_desde):
+def _panel_filtros(h, df, f_min, f_max, def_desde):
     """Tocar un filtro recarga solo este panel (al instante); la página se recalcula con Buscar vuelos o Restablecer."""
     def _restablecer():
         for k in ('int_regiones', 'int_paises', 'int_aerolineas', 'int_grupos', 'int_aeropuertos'):
@@ -481,7 +487,7 @@ def _panel_filtros(df, f_min, f_max, def_desde):
         if aplicado is None:
             c8.caption("Todavía no buscaste nada: elegí qué mirar y tocá **🔍 Buscar vuelos**.")
         else:
-            c8.caption(f"**Mostrando:** {_describir(aplicado)}")
+            h.mostrar_busqueda(c8, _describir, aplicado)
             if elegidos != aplicado:
                 st.caption("Cambiaste filtros: tocá **🔍 Buscar vuelos** para aplicarlos.")
 
@@ -515,7 +521,7 @@ def mostrar(h):
 
     st.session_state.setdefault('int_todo', False)
     st.session_state.setdefault('int_aplicado', None)  # la página abre vacía hasta tocar "Buscar vuelos"
-    _panel_filtros(df, f_min, f_max, def_desde)
+    _panel_filtros(h, df, f_min, f_max, def_desde)
     if st.session_state['int_aplicado'] is None:
         st.info("💡 **El monitor está listo.** Elegí un país, una región, un aeropuerto argentino o una aerolínea en los "
                 "filtros de arriba (o dejalos vacíos para ver toda América) y tocá **🔍 Buscar vuelos**.")

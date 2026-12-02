@@ -418,13 +418,22 @@ seccion = st.segmented_control("Sección", SECCIONES, key='seccion', on_change=_
 st.query_params['seccion'] = 'internacional' if seccion == SECCIONES[1] else 'cabotaje'
 mostrar_manual(internacional=seccion == SECCIONES[1])
 
+def mostrar_busqueda(lugar, describir, criterios):
+    """'Mostrando: …' en una línea; si la lista es larga, el detalle completo queda en un desplegable."""
+    corto, largo = describir(criterios, corto=True), describir(criterios)
+    lugar.caption(f"**Mostrando:** {corto}")
+    if corto != largo:
+        with lugar.expander("Ver el detalle de la búsqueda"):
+            st.caption(largo)
+
+
 # Utilidades que comparten las dos secciones
 UTILES = SimpleNamespace(
     graficar=graficar, config_numerica=config_numerica, tabla=tabla, fmt_entero=fmt_entero, fmt_porcentaje=fmt_porcentaje,
     fmt_decimal=fmt_decimal, meses_es=meses_es, sanitizar_fecha=sanitizar_fecha, restar_ano=restar_ano,
     construir_etiqueta_aeropuerto=construir_etiqueta_aeropuerto, limpiar_mojibake_texto=limpiar_mojibake_texto,
     COORDENADAS=COORDENADAS, COLORES_AEROLINEAS=COLORES_AEROLINEAS, PALETA=PALETA,
-    mostrar_novedades=mostrar_novedades, grafico_ocupacion=grafico_ocupacion)
+    mostrar_novedades=mostrar_novedades, grafico_ocupacion=grafico_ocupacion, mostrar_busqueda=mostrar_busqueda)
 
 if seccion == SECCIONES[1]:
     internacional.mostrar(UTILES)
@@ -558,20 +567,20 @@ st.session_state['f_desde_key'] = sanitizar_fecha(st.session_state.get('f_desde_
 st.session_state['f_hasta_key'] = sanitizar_fecha(st.session_state.get('f_hasta_key', def_hasta), def_hasta, f_min_total, f_max_total)
 
 # --- Panel de filtros ---
-def describir_busqueda(c):
-    """Texto corto de lo que se está mostrando."""
+def describir_busqueda(c, corto=False):
+    """Texto de lo que se está mostrando (corto: las listas largas se resumen en una cantidad)."""
     if c.get('todo_el_pais'):
         partes = ["Total país"]
     else:
         partes = []
         if c.get('rutas'):
-            partes.append(", ".join(c['rutas']))
+            partes.append(internacional.lista_o_cantidad(c['rutas'], "rutas", corto))
         if c.get('origenes'):
-            partes.append("desde " + ", ".join(c['origenes']))
+            partes.append("desde " + internacional.lista_o_cantidad(c['origenes'], "aeropuertos", corto))
         if c.get('destinos'):
-            partes.append("hacia " + ", ".join(c['destinos']))
+            partes.append("hacia " + internacional.lista_o_cantidad(c['destinos'], "aeropuertos", corto))
     if c.get('aerolineas'):
-        partes.append(", ".join(c['aerolineas']))
+        partes.append(internacional.lista_o_cantidad(c['aerolineas'], "aerolíneas", corto))
     partes.append(f"{c['desde'].strftime('%d/%m/%Y')} al {c['hasta'].strftime('%d/%m/%Y')}")
     return " · ".join(partes)
 
@@ -656,7 +665,7 @@ def panel_filtros():
         if not st.session_state.get('busqueda_activa'):
             st.caption("Todavía no buscaste nada: elegí qué mirar y tocá **🔍 Buscar vuelos**.")
         else:
-            st.caption(f"**Mostrando:** {describir_busqueda(activos)}")
+            mostrar_busqueda(st, describir_busqueda, activos)
             if elegidos != {k: activos.get(k) for k in elegidos}:
                 st.caption("Cambiaste filtros: tocá **🔍 Buscar vuelos** para aplicarlos.")
 
