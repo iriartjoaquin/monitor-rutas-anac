@@ -14,6 +14,10 @@ Uso:
     python actualizar_zip.py --tipo internacional     # base internacional (América)
     python actualizar_zip.py --forzar                 # descarga y reemplaza aunque no haya datos más nuevos
     python actualizar_zip.py --salida X.zip           # escribe en otro archivo (para pruebas)
+    python actualizar_zip.py --archivo X.csv          # usa un CSV bajado a mano del tablero (no abre el navegador)
+
+Desde diciembre de 2026 el tablero tiene un control de Cloudflare que frena al navegador automático. Mientras siga,
+el dueño baja los CSV a mano y se cargan con --archivo (mismos controles que la descarga automática).
 """
 import argparse
 import io
@@ -147,6 +151,7 @@ def main():
     ap.add_argument("--tipo", choices=sorted(BASES), default="cabotaje")
     ap.add_argument("--forzar", action="store_true")
     ap.add_argument("--salida", default=None)
+    ap.add_argument("--archivo", default=None, help="CSV bajado a mano del tablero, en lugar de descargarlo")
     args = ap.parse_args()
     base = BASES[args.tipo]
     salida = args.salida or base["zip"]
@@ -158,16 +163,30 @@ def main():
         f_actual = ultima_fecha(df_actual)
         print(f"Zip actual ({args.tipo}): {len(df_actual):,} filas, última fecha {f_actual}")
 
-    max_tablero, _ = descargar(None, base)
-    if not args.forzar and f_actual is not None and max_tablero <= f_actual:
-        print("Sin novedades: el tablero no tiene datos más nuevos que el zip.")
-        marcar_salida(changed="false")
-        return 0
+    if args.archivo:
+        df_manual = pd.read_csv(args.archivo)
+        if set(df_manual.columns) == set(columnas):
+            df_manual = df_manual[columnas]  # el orden de las columnas depende de cómo se eligieron en el tablero
+        max_tablero = ultima_fecha(df_manual) if set(df_manual.columns) >= {"Año", "Mes", "Dia"} else date.min
+        print(f"Archivo bajado a mano: {args.archivo}, última fecha {max_tablero}")
+        if not args.forzar and f_actual is not None and max_tablero <= f_actual:
+            print("Sin novedades: el archivo no tiene datos más nuevos que el zip.")
+            marcar_salida(changed="false")
+            return 0
+    else:
+        max_tablero, _ = descargar(None, base)
+        if not args.forzar and f_actual is not None and max_tablero <= f_actual:
+            print("Sin novedades: el tablero no tiene datos más nuevos que el zip.")
+            marcar_salida(changed="false")
+            return 0
 
     with tempfile.TemporaryDirectory() as tmp:
-        csv_tmp = os.path.join(tmp, "descarga.csv")
-        max_tablero, _ = descargar(csv_tmp, base)
-        df_nuevo = pd.read_csv(csv_tmp)
+        if args.archivo:
+            df_nuevo = df_manual
+        else:
+            csv_tmp = os.path.join(tmp, "descarga.csv")
+            max_tablero, _ = descargar(csv_tmp, base)
+            df_nuevo = pd.read_csv(csv_tmp)
         if args.tipo == "internacional":
             total = len(df_nuevo)
             df_nuevo = solo_america(df_nuevo)

@@ -27,6 +27,13 @@ y mirando la página en el navegador.
   aparece dos veces (despegue y aterrizaje).
 - **Agente mensual**: `.github/workflows/actualizar_datos.yml` corre todos los días del 10 al 28 de cada mes. Baja los datos nuevos, actualiza
   `novedades.json` y abre un issue "✈️ Qué cambió en …", que GitHub manda por mail al dueño del repositorio (un aviso por mes).
+- **Bloqueo de SINTA (desde el 11/12/2026)**: el tablero tiene un control de seguridad de Cloudflare que frena al robot
+  (falla en "Actualizar cabotaje… desde el tablero de SINTA" por timeout). No intentar saltearlo. Mientras siga, el dueño baja
+  los dos CSV a mano desde la sección "Conectividad" del tablero y se cargan en local:
+  `python actualizar_zip.py --archivo cabotaje.csv` y `python actualizar_zip.py --tipo internacional --archivo internacional.csv`
+  (mismos controles que la descarga automática; el orden de las columnas no importa). Después se suben los zips (con permiso)
+  y se corre el robot con `gh workflow run actualizar_datos.yml -f aviso=true`, que separa JetSMART, calcula "Qué cambió"
+  y manda el mail sin pasar por el tablero.
 - **Regla**: la página nunca inventa ni simula datos. Si no hay base, muestra un error.
 
 ## Estructura
