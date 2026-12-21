@@ -28,8 +28,11 @@ y mirando la página en el navegador.
 - **Agente mensual**: `.github/workflows/actualizar_datos.yml` corre todos los días del 10 al 28 de cada mes. Baja los datos nuevos, actualiza
   `novedades.json` y abre un issue "✈️ Qué cambió en …", que GitHub manda por mail al dueño del repositorio (un aviso por mes).
 - **Bloqueo de SINTA (desde el 11/12/2026)**: el tablero tiene un control de seguridad de Cloudflare que frena al robot
-  (falla en "Actualizar cabotaje… desde el tablero de SINTA" por timeout). No intentar saltearlo. Mientras siga, el dueño baja
-  los dos CSV a mano desde la sección "Conectividad" del tablero y se cargan en local:
+  (falla en "Actualizar cabotaje… desde el tablero de SINTA" por timeout). No intentar saltearlo. El robot lo detecta con
+  `aviso_sinta.py`: si el tablero bloquea, no intenta la descarga; cuando ANAC publica el mes que falta, abre un solo issue
+  "🔐 Falta bajar <mes> de SINTA" (llega por mail). Si Turismo saca el control, vuelve solo a la descarga automática.
+  Para bajarlo: abrir el tablero en el Chrome del dueño con Claude in Chrome, el dueño pasa la verificación (Claude no la pasa),
+  y se bajan los dos CSV con los mismos filtros que `descargar()` en `actualizar_zip.py`. Se cargan en local:
   `python actualizar_zip.py --archivo cabotaje.csv` y `python actualizar_zip.py --tipo internacional --archivo internacional.csv`
   (mismos controles que la descarga automática; el orden de las columnas no importa). Después se suben los zips (con permiso)
   y se corre el robot con `gh workflow run actualizar_datos.yml -f aviso=true`, que separa JetSMART, calcula "Qué cambió"
@@ -47,6 +50,7 @@ y mirando la página en el navegador.
 | `mapas.py` | Mapa de rutas (Plotly Scattermap) |
 | `manual.py` | Desplegable "¿Primera vez?" con el manual de uso |
 | `actualizar_zip.py`, `verificar_zip.py`, `actualizar_jetsmart.py` | Scripts del agente mensual (descarga con Playwright y controles) |
+| `aviso_sinta.py` | Detecta el bloqueo de SINTA y avisa cuando ANAC publicó el mes, para bajarlo a mano |
 | `*.zip`, `jetsmart_operador.csv`, `novedades.json` | Datos. Los genera el agente; no se editan a mano |
 | `.streamlit/config.toml` | Tema de colores |
 

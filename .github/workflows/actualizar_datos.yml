@@ -50,14 +50,22 @@ jobs:
             python verificar_zip.py --zip internacional_america.zip --clave pendiente_int
           fi
 
-      - name: Instalar dependencias
+      # Desde el 11/12/2026 el tablero tiene un control de Cloudflare que frena al robot. Si sigue, no se intenta la
+      # descarga (así no falla todos los días) y, cuando ANAC publica el mes, se avisa una vez para bajarlo a mano.
+      # Si Turismo saca el control, este paso da "bloqueado=false" y todo vuelve a ser automático solo.
+      - name: Ver si el tablero de SINTA deja entrar al robot
         if: steps.chk.outputs.pendiente == 'true' || steps.chk.outputs.pendiente_int == 'true'
+        id: bloq
+        run: python aviso_sinta.py
+
+      - name: Instalar dependencias
+        if: (steps.chk.outputs.pendiente == 'true' || steps.chk.outputs.pendiente_int == 'true') && steps.bloq.outputs.bloqueado != 'true'
         run: |
           pip install pandas==2.2.3 numpy==2.5.4 playwright==1.64.1
           playwright install --with-deps chromium
 
       - name: Actualizar cabotaje (conectividad_aerea.zip) desde el tablero de SINTA
-        if: steps.chk.outputs.pendiente == 'true'
+        if: steps.chk.outputs.pendiente == 'true' && steps.bloq.outputs.bloqueado != 'true'
         id: act
         run: |
           if [ "${{ inputs.forzar }}" = "true" ]; then
@@ -67,7 +75,7 @@ jobs:
           fi
 
       - name: Actualizar internacional – América (internacional_america.zip) desde el tablero de SINTA
-        if: steps.chk.outputs.pendiente_int == 'true'
+        if: steps.chk.outputs.pendiente_int == 'true' && steps.bloq.outputs.bloqueado != 'true'
         id: act_int
         run: |
           if [ "${{ inputs.forzar }}" = "true" ]; then
@@ -75,6 +83,20 @@ jobs:
           else
             python actualizar_zip.py --tipo internacional
           fi
+
+      - name: Avisar por mail que hay que bajar SINTA a mano (un aviso por mes)
+        if: steps.bloq.outputs.bloqueado == 'true' && steps.bloq.outputs.anac_listo == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MES: ${{ steps.bloq.outputs.mes_txt }}
+        run: |
+          TITULO="🔐 Falta bajar $MES de SINTA"
+          if gh issue list --state all --search "in:title \"$TITULO\"" --json title --jq '.[].title' | grep -qxF "$TITULO"; then
+            echo "El aviso de $MES ya se mandó."
+            exit 0
+          fi
+          { echo "@${{ github.repository_owner }}"; echo; cat aviso_sinta.md; } > cuerpo.md
+          gh issue create --title "$TITULO" --body-file cuerpo.md
 
       - name: Verificar si falta separar JetSMART Argentina / Chile (chequeo liviano)
         id: chk_js
