@@ -705,11 +705,11 @@ anio,mes,sigla_arg,ciudad,vuelos_ar,vuelos_cl
 2026,8,MDZ,Río de Janeiro,0,17
 2026,8,MDZ,Santiago,0,54
 2026,9,AEP,Asunción,60,0
-2026,9,AEP,Lima,1,60
+2026,9,AEP,Lima,2,59
 2026,9,AEP,Natal,34,0
 2026,9,AEP,Recife,43,0
 2026,9,AEP,Río de Janeiro,119,0
-2026,9,AEP,Santiago,86,88
+2026,9,AEP,Santiago,87,87
 2026,9,AEP,São Paulo,0,1
 2026,9,COR,Río de Janeiro,0,1
 2026,9,COR,Santiago,0,1
@@ -717,25 +717,52 @@ anio,mes,sigla_arg,ciudad,vuelos_ar,vuelos_cl
 2026,9,EZE,Natal,1,0
 2026,9,EZE,Recife,2,0
 2026,9,EZE,Río de Janeiro,4,0
-2026,9,EZE,Santiago,6,12
+2026,9,EZE,Santiago,7,11
 2026,9,EZE,São Paulo,0,1
 2026,9,IGR,Montevideo,1,0
 2026,9,MDZ,Río de Janeiro,0,16
 2026,9,MDZ,Santiago,0,53
 2026,10,AEP,Asunción,61,0
 2026,10,AEP,Florianópolis,34,0
-2026,10,AEP,Lima,4,61
+2026,10,AEP,Lima,13,52
 2026,10,AEP,Natal,46,0
 2026,10,AEP,Recife,61,0
 2026,10,AEP,Río de Janeiro,112,0
-2026,10,AEP,Santiago,64,69
+2026,10,AEP,Santiago,89,44
 2026,10,AEP,São Paulo,1,0
 2026,10,COR,Río de Janeiro,26,0
 2026,10,COR,São Paulo,1,0
 2026,10,EZE,Asunción,1,0
 2026,10,EZE,Lima,1,0
 2026,10,EZE,Río de Janeiro,41,0
-2026,10,EZE,Santiago,6,27
+2026,10,EZE,Santiago,17,16
 2026,10,EZE,São Paulo,1,0
-2026,10,MDZ,Río de Janeiro,0,19
-2026,10,MDZ,Santiago,0,36
+2026,10,MDZ,Río de Janeiro,8,11
+2026,10,MDZ,Santiago,17,19
+2026,11,AEP,Asunción,85,0
+2026,11,AEP,Florianópolis,39,0
+2026,11,AEP,Lima,18,38
+2026,11,AEP,Montevideo,3,1
+2026,11,AEP,Natal,35,0
+2026,11,AEP,Parnamirim,1,0
+2026,11,AEP,Recife,57,0
+2026,11,AEP,Río de Janeiro,115,1
+2026,11,AEP,Santiago,59,43
+2026,11,AEP,São Paulo,3,0
+2026,11,BRC,Florianópolis,2,0
+2026,11,COR,Río de Janeiro,42,0
+2026,11,COR,São Paulo,2,0
+2026,11,EZE,Asunción,7,0
+2026,11,EZE,Florianópolis,5,0
+2026,11,EZE,Lima,3,4
+2026,11,EZE,Medellín,2,35
+2026,11,EZE,Natal,8,1
+2026,11,EZE,Recife,2,0
+2026,11,EZE,Río de Janeiro,62,0
+2026,11,EZE,Santiago,10,33
+2026,11,EZE,São Paulo,23,0
+2026,11,MDZ,Asunción,2,0
+2026,11,MDZ,Río de Janeiro,1,16
+2026,11,MDZ,Santiago,1,35
+2026,11,MDZ,São Paulo,0,1
+2026,11,USH,Florianópolis,1,0

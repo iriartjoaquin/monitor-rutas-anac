@@ -1,77 +1,116 @@
 {
- "generado": "2026-12-02",
+ "generado": "2026-12-21",
  "cabotaje": {
-  "mes": "2026-10",
-  "mes_txt": "octubre 2026",
-  "ly_txt": "octubre 2025",
-  "ant_txt": "septiembre 2026",
+  "mes": "2026-11",
+  "mes_txt": "noviembre 2026",
+  "ly_txt": "noviembre 2025",
+  "ant_txt": "octubre 2026",
   "kpis": [
    {
     "nombre": "Pasajeros",
-    "valor": "1.500.625",
-    "delta": "+0,3%"
+    "valor": "1.446.045",
+    "delta": "-4,7%"
    },
    {
     "nombre": "Asientos",
-    "valor": "1.670.336",
-    "delta": "-5,3%"
+    "valor": "1.613.004",
+    "delta": "-6,0%"
    },
    {
     "nombre": "Vuelos",
-    "valor": "11.086",
-    "delta": "-5,4%"
+    "valor": "10.756",
+    "delta": "-6,2%"
    },
    {
     "nombre": "Ocupación",
-    "valor": "89,8%",
-    "delta": "+5,0 pp"
+    "valor": "89,6%",
+    "delta": "+1,2 pp"
    }
   ],
   "destacados": [
-   "**Flybondi** perdió 15,8 pp de cuota (dejó de volar).",
-   "**Aerolíneas Argentinas** ganó 11,8 pp de cuota (pasajeros +21,3%).",
-   "**JetSMART Airlines** ganó 4,0 pp de cuota (pasajeros +15,9%).",
-   "**AEP (Aeroparque) ⇄ BRC (Bariloche)** fue de las que más crecieron: 114.803 pasajeros (+30,1%).",
-   "**AEP (Aeroparque) ⇄ NQN (Neuquén)** fue de las que más crecieron: 91.490 pasajeros (+22,3%).",
-   "**BRC (Bariloche) ⇄ EZE (Ezeiza)** fue de las que más cayeron: 41.598 pasajeros (-35,8%).",
-   "**EZE (Ezeiza) ⇄ IGR (Iguazú)** fue de las que más cayeron: 32.528 pasajeros (-34,1%)."
+   "**Flybondi** perdió 15,9 pp de cuota (dejó de volar).",
+   "**Aerolíneas Argentinas** ganó 10,7 pp de cuota (pasajeros +12,7%).",
+   "**JetSMART Airlines** ganó 4,1 pp de cuota (pasajeros +10,6%).",
+   "**Andes Líneas Aéreas** ganó 0,6 pp de cuota (pasajeros +94,8%).",
+   "**AEP (Aeroparque) ⇄ BRC (Bariloche)** fue de las que más crecieron: 100.820 pasajeros (+14,9%).",
+   "**AEP (Aeroparque) ⇄ NQN (Neuquén)** fue de las que más crecieron: 78.587 pasajeros (+8,3%).",
+   "**BRC (Bariloche) ⇄ EZE (Ezeiza)** fue de las que más cayeron: 35.956 pasajeros (-35,7%).",
+   "**EZE (Ezeiza) ⇄ IGR (Iguazú)** fue de las que más cayeron: 31.888 pasajeros (-38,0%)."
   ],
   "altas": [
    {
-    "ruta": "AEP (Aeroparque) ⇄ JUJ (Jujuy)",
+    "ruta": "AEP (Aeroparque) ⇄ PSS (Posadas)",
     "aerolinea": "JetSMART Airlines",
-    "vuelos": 59,
-    "pasajeros": 11567
+    "vuelos": 53,
+    "pasajeros": 8644
    },
    {
-    "ruta": "COR (Córdoba) ⇄ EZE (Ezeiza)",
-    "aerolinea": "Copa Airlines",
-    "vuelos": 16,
-    "pasajeros": 2041
-   },
-   {
-    "ruta": "FTE (El Calafate) ⇄ REL (Trelew)",
+    "ruta": "BRC (Bariloche) ⇄ MDZ (Mendoza)",
     "aerolinea": "Aerolíneas Argentinas",
-    "vuelos": 16,
-    "pasajeros": 1698
+    "vuelos": 18,
+    "pasajeros": 2757
    },
    {
-    "ruta": "EZE (Ezeiza) ⇄ ROS (Rosario)",
-    "aerolinea": "Copa Airlines",
+    "ruta": "AEP (Aeroparque) ⇄ UAQ (San Juan)",
+    "aerolinea": "JetSMART Airlines",
+    "vuelos": 16,
+    "pasajeros": 2394
+   },
+   {
+    "ruta": "COR (Córdoba) ⇄ MDQ (Mar del Plata)",
+    "aerolinea": "Andes Líneas Aéreas",
     "vuelos": 14,
-    "pasajeros": 1661
+    "pasajeros": 2018
+   },
+   {
+    "ruta": "COR (Córdoba) ⇄ RES (Resistencia)",
+    "aerolinea": "Andes Líneas Aéreas",
+    "vuelos": 12,
+    "pasajeros": 1517
+   },
+   {
+    "ruta": "COR (Córdoba) ⇄ MDZ (Mendoza)",
+    "aerolinea": "Andes Líneas Aéreas",
+    "vuelos": 10,
+    "pasajeros": 1188
+   },
+   {
+    "ruta": "EZE (Ezeiza) ⇄ PSS (Posadas)",
+    "aerolinea": "JetSMART Airlines",
+    "vuelos": 4,
+    "pasajeros": 366
+   }
+  ],
+  "bajas": [
+   {
+    "ruta": "BRC (Bariloche) ⇄ EZE (Ezeiza)",
+    "aerolinea": "Andes Líneas Aéreas",
+    "vuelos": 51,
+    "pasajeros": 7338
+   },
+   {
+    "ruta": "BRC (Bariloche) ⇄ RES (Resistencia)",
+    "aerolinea": "Andes Líneas Aéreas",
+    "vuelos": 14,
+    "pasajeros": 2449
+   },
+   {
+    "ruta": "IGR (Iguazú) ⇄ ROS (Rosario)",
+    "aerolinea": "Aerolíneas Argentinas",
+    "vuelos": 18,
+    "pasajeros": 2288
+   },
+   {
+    "ruta": "BRC (Bariloche) ⇄ UAQ (San Juan)",
+    "aerolinea": "Andes Líneas Aéreas",
+    "vuelos": 12,
+    "pasajeros": 1882
    },
    {
     "ruta": "BHI (Bahía Blanca) ⇄ BRC (Bariloche)",
     "aerolinea": "Andes Líneas Aéreas",
     "vuelos": 10,
     "pasajeros": 1559
-   },
-   {
-    "ruta": "EZE (Ezeiza) ⇄ ROS (Rosario)",
-    "aerolinea": "Arajet",
-    "vuelos": 13,
-    "pasajeros": 1498
    },
    {
     "ruta": "COR (Córdoba) ⇄ FTE (El Calafate)",
@@ -86,22 +125,16 @@
     "pasajeros": 1274
    },
    {
-    "ruta": "REL (Trelew) ⇄ USH (Ushuaia)",
+    "ruta": "COR (Córdoba) ⇄ EQS (Esquel)",
     "aerolinea": "Aerolíneas Argentinas",
-    "vuelos": 11,
-    "pasajeros": 1210
+    "vuelos": 9,
+    "pasajeros": 1146
    },
    {
-    "ruta": "CPC (San Martín de los Andes) ⇄ EZE (Ezeiza)",
-    "aerolinea": "JetSMART Airlines",
-    "vuelos": 7,
-    "pasajeros": 891
-   },
-   {
-    "ruta": "CRD (Comodoro Rivadavia) ⇄ EZE (Ezeiza)",
-    "aerolinea": "JetSMART Airlines",
+    "ruta": "BRC (Bariloche) ⇄ SFN (Santa Fe)",
+    "aerolinea": "Andes Líneas Aéreas",
     "vuelos": 5,
-    "pasajeros": 834
+    "pasajeros": 906
    },
    {
     "ruta": "BRC (Bariloche) ⇄ RGL (Río Gallegos)",
@@ -110,161 +143,123 @@
     "pasajeros": 733
    },
    {
-    "ruta": "COR (Córdoba) ⇄ EZE (Ezeiza)",
+    "ruta": "BRC (Bariloche) ⇄ LUQ (San Luis)",
     "aerolinea": "Andes Líneas Aéreas",
-    "vuelos": 5,
-    "pasajeros": 598
+    "vuelos": 6,
+    "pasajeros": 675
    },
    {
-    "ruta": "EZE (Ezeiza) ⇄ MDQ (Mar del Plata)",
-    "aerolinea": "Aerolíneas Argentinas",
+    "ruta": "BRC (Bariloche) ⇄ PRA (Paraná)",
+    "aerolinea": "Andes Líneas Aéreas",
     "vuelos": 4,
-    "pasajeros": 334
+    "pasajeros": 669
    },
    {
-    "ruta": "EZE (Ezeiza) ⇄ RCU (Río Cuarto)",
+    "ruta": "AFA (San Rafael) ⇄ EZE (Ezeiza)",
     "aerolinea": "Aerolíneas Argentinas",
-    "vuelos": 5,
-    "pasajeros": 218
-   }
-  ],
-  "bajas": [
-   {
-    "ruta": "BRC (Bariloche) ⇄ ROS (Rosario)",
-    "aerolinea": "Aerolíneas Argentinas",
-    "vuelos": 15,
-    "pasajeros": 2281
-   },
-   {
-    "ruta": "ROS (Rosario) ⇄ SDE (Santiago del Estero)",
-    "aerolinea": "Aerolíneas Argentinas",
-    "vuelos": 8,
-    "pasajeros": 991
-   },
-   {
-    "ruta": "BRC (Bariloche) ⇄ TUC (Tucumán)",
-    "aerolinea": "Andes Líneas Aéreas",
-    "vuelos": 5,
-    "pasajeros": 901
-   },
-   {
-    "ruta": "CTC (Catamarca) ⇄ IRJ (La Rioja)",
-    "aerolinea": "Aerolíneas Argentinas",
-    "vuelos": 17,
-    "pasajeros": 572
+    "vuelos": 9,
+    "pasajeros": 606
    }
   ]
  },
  "internacional": {
-  "mes": "2026-10",
-  "mes_txt": "octubre 2026",
-  "ly_txt": "octubre 2025",
-  "ant_txt": "septiembre 2026",
+  "mes": "2026-11",
+  "mes_txt": "noviembre 2026",
+  "ly_txt": "noviembre 2025",
+  "ant_txt": "octubre 2026",
   "kpis": [
    {
     "nombre": "Pasajeros",
-    "valor": "1.102.349",
-    "delta": "+3,0%"
+    "valor": "1.110.365",
+    "delta": "-2,5%"
    },
    {
     "nombre": "Asientos",
-    "valor": "1.297.981",
-    "delta": "-5,5%"
+    "valor": "1.310.129",
+    "delta": "-7,3%"
    },
    {
     "nombre": "Vuelos",
-    "valor": "6.853",
-    "delta": "-6,7%"
+    "valor": "6.844",
+    "delta": "-6,8%"
    },
    {
     "nombre": "Ocupación",
-    "valor": "84,9%",
-    "delta": "+7,1 pp"
+    "valor": "84,8%",
+    "delta": "+4,2 pp"
    },
    {
     "nombre": "Cuota argentina",
-    "valor": "25,5%",
-    "delta": "-2,2 pp"
+    "valor": "26,9%",
+    "delta": "-1,3 pp"
    }
   ],
   "destacados": [
-   "**LATAM** ganó 3,7 pp de cuota (pasajeros +20,8%).",
-   "**Flybondi** perdió 2,4 pp de cuota (dejó de volar).",
-   "**JetSMART Argentina** ganó 1,9 pp de cuota (pasajeros +36,8%).",
-   "**Arajet** ganó 1,8 pp de cuota (pasajeros +135,7%).",
-   "**Buenos Aires ⇄ Lima (Perú)** fue de las que más crecieron: 81.242 pasajeros (+11,9%).",
-   "**Buenos Aires ⇄ Recife (Brasil)** fue de las que más crecieron: 13.594 pasajeros (+64,1%).",
-   "**Buenos Aires ⇄ São Paulo (Brasil)** fue de las que más cayeron: 160.334 pasajeros (-6,5%).",
-   "**Buenos Aires ⇄ Houston (Estados Unidos)** fue de las que más cayeron: 11.540 pasajeros (-32,6%)."
+   "**LATAM** ganó 5,2 pp de cuota (pasajeros +23,8%).",
+   "**American Airlines** perdió 2,3 pp de cuota (pasajeros -38,3%).",
+   "**Flybondi** perdió 2,2 pp de cuota (dejó de volar).",
+   "**JetSMART Argentina** ganó 1,9 pp de cuota (pasajeros +22,1%).",
+   "**Buenos Aires ⇄ Montevideo (Uruguay)** fue de las que más crecieron: 29.761 pasajeros (+60,0%).",
+   "**Buenos Aires ⇄ Recife (Brasil)** fue de las que más crecieron: 15.749 pasajeros (+78,4%).",
+   "**Buenos Aires ⇄ Nueva York (Estados Unidos)** fue de las que más cayeron: 17.560 pasajeros (-40,4%).",
+   "**Buenos Aires ⇄ Río de Janeiro (Brasil)** fue de las que más cayeron: 122.212 pasajeros (-7,6%)."
   ],
   "altas": [
    {
-    "ruta": "Buenos Aires ⇄ Florianópolis (Brasil)",
-    "aerolinea": "JetSMART Argentina",
-    "vuelos": 34,
-    "pasajeros": 5599
+    "ruta": "Buenos Aires ⇄ Nueva York (Estados Unidos)",
+    "aerolinea": "Delta Air Lines",
+    "vuelos": 36,
+    "pasajeros": 8359
    },
    {
-    "ruta": "Buenos Aires ⇄ Montevideo (Uruguay)",
-    "aerolinea": "Iberia Airlines",
-    "vuelos": 20,
-    "pasajeros": 4930
+    "ruta": "Buenos Aires ⇄ Dallas-Fort Worth (Estados Unidos)",
+    "aerolinea": "American Airlines",
+    "vuelos": 35,
+    "pasajeros": 7816
    },
    {
-    "ruta": "Córdoba ⇄ Río de Janeiro (Brasil)",
-    "aerolinea": "JetSMART Argentina",
-    "vuelos": 26,
-    "pasajeros": 4371
+    "ruta": "Buenos Aires ⇄ Barranquilla (Colombia)",
+    "aerolinea": "Aerolíneas Argentinas",
+    "vuelos": 6,
+    "pasajeros": 901
    },
    {
-    "ruta": "Mendoza ⇄ Punta Cana (República Dominicana)",
-    "aerolinea": "Arajet",
-    "vuelos": 24,
-    "pasajeros": 2275
-   },
-   {
-    "ruta": "Buenos Aires ⇄ Montevideo (Uruguay)",
-    "aerolinea": "Air Europa",
+    "ruta": "Bariloche ⇄ Florianópolis (Brasil)",
+    "aerolinea": "Andes Líneas Aéreas",
     "vuelos": 4,
-    "pasajeros": 1050
+    "pasajeros": 726
+   },
+   {
+    "ruta": "Córdoba ⇄ São Paulo (Brasil)",
+    "aerolinea": "Gol Transportes Aéreos",
+    "vuelos": 4,
+    "pasajeros": 417
+   },
+   {
+    "ruta": "Buenos Aires ⇄ Montevideo (Uruguay)",
+    "aerolinea": "Andes Líneas Aéreas",
+    "vuelos": 5,
+    "pasajeros": 326
+   }
+  ],
+  "bajas": [
+   {
+    "ruta": "Neuquén ⇄ Santiago (Chile)",
+    "aerolinea": "LATAM",
+    "vuelos": 28,
+    "pasajeros": 2625
+   },
+   {
+    "ruta": "Buenos Aires ⇄ Guayaquil (Ecuador)",
+    "aerolinea": "Avianca",
+    "vuelos": 12,
+    "pasajeros": 1914
    },
    {
     "ruta": "Buenos Aires ⇄ Aeropuerto Eurico de Aguiar Salles (Brasil)",
     "aerolinea": "Gol Transportes Aéreos",
     "vuelos": 4,
     "pasajeros": 642
-   }
-  ],
-  "bajas": [
-   {
-    "ruta": "Bariloche ⇄ Montevideo (Uruguay)",
-    "aerolinea": "Aerolíneas Argentinas",
-    "vuelos": 6,
-    "pasajeros": 996
-   },
-   {
-    "ruta": "Rosario ⇄ Santa Cruz de la Sierra (Bolivia)",
-    "aerolinea": "Aerolíneas Argentinas",
-    "vuelos": 7,
-    "pasajeros": 772
-   },
-   {
-    "ruta": "Buenos Aires ⇄ Asunción (Paraguay)",
-    "aerolinea": "Paranair",
-    "vuelos": 12,
-    "pasajeros": 286
-   },
-   {
-    "ruta": "Salta ⇄ Asunción (Paraguay)",
-    "aerolinea": "Paranair",
-    "vuelos": 8,
-    "pasajeros": 196
-   },
-   {
-    "ruta": "Jujuy ⇄ Asunción (Paraguay)",
-    "aerolinea": "Paranair",
-    "vuelos": 6,
-    "pasajeros": 118
    }
   ]
  }
