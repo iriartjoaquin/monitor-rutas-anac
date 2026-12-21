@@ -590,19 +590,20 @@ def _num(x, signo=False):
     return f"{x:{'+' if signo else ''},.0f}".replace(",", ".")
 
 
-def _barras_cambio(serie, etiquetas, sufijo, alto_min=220):
-    """Barras horizontales verdes (sube) y rojas (baja), de mayor a menor."""
+def _barras_cambio(serie, etiquetas, alto_min=220):
+    """Barras horizontales verdes (sube) y rojas (baja), de mayor a menor. Sin eje: cada barra lleva su número."""
     serie = serie.sort_values()
+    # El número va debajo del nombre de la aerolínea y no sobre la barra: en medio ancho de pantalla, sobre la barra
+    # chocaba con el nombre o se cortaba en el borde.
+    colores = ['#16a34a' if v >= 0 else '#dc2626' for v in serie.values]
+    rotulos = [f"{k}<br><span style='color:{c}'>{etiquetas[k]}</span>" for k, c in zip(serie.index, colores)]
     fig = go.Figure(go.Bar(
-        x=serie.values, y=serie.index, orientation='h', text=[etiquetas[k] for k in serie.index], textposition='outside',
-        cliponaxis=False, marker_color=['#16a34a' if v >= 0 else '#dc2626' for v in serie.values],
-        hovertemplate='%{y}: %{text}<extra></extra>'))
-    bajo, alto = min(float(serie.min()), 0.0), max(float(serie.max()), 0.0)
-    margen = (alto - bajo) * 0.45 or 1.0  # lugar para que las etiquetas no pisen los nombres
-    fig.update_layout(height=max(alto_min, 34 * len(serie) + 60), showlegend=False, margin=dict(l=10, r=10),
-                      xaxis=dict(title=sufijo, zeroline=True, zerolinecolor='#94a3b8',
-                                 range=[bajo - margen if bajo < 0 else 0, alto + margen if alto > 0 else 0]),
-                      yaxis=dict(title=''))
+        x=serie.values, y=rotulos, orientation='h', marker_color=colores,
+        customdata=[[k, etiquetas[k]] for k in serie.index], hovertemplate='%{customdata[0]}: %{customdata[1]}<extra></extra>'))
+    fig.update_layout(height=max(alto_min, 46 * len(serie) + 30), showlegend=False, margin=dict(l=10, r=10, t=10, b=10),
+                      xaxis=dict(title='', zeroline=True, zerolinecolor='#94a3b8', showticklabels=False, showgrid=False,
+                                 ticks=''),
+                      yaxis=dict(title='', automargin=True))
     return fig
 
 
@@ -703,7 +704,7 @@ def resumen_ultimo_mes(h, filtrar, f_min, f_max, rc, cuota_argentina=True):
         t['d_cuota'] = t['pasajeros'] / max(t['pasajeros'].sum(), 1) * 100 - t['pasajeros_ant'] / max(t['pasajeros_ant'].sum(), 1) * 100
         c1, c2 = st.columns(2)
         with c1:
-            st.markdown("#### Quién agregó o sacó asientos")
+            st.markdown(f"#### Quién agregó o sacó asientos frente a {ly_txt}")
             cambio = t.loc[t['d_asientos'] != 0, 'd_asientos']
             cambio = cambio.loc[cambio.abs().sort_values(ascending=False).index[:8]]
             if cambio.empty:
@@ -711,7 +712,7 @@ def resumen_ultimo_mes(h, filtrar, f_min, f_max, rc, cuota_argentina=True):
             else:
                 etiq = {k: _num(v, True) + (f" ({_var(t.at[k, 'asientos'], t.at[k, 'asientos_ant']):+.0f}%)"
                                              if t.at[k, 'asientos_ant'] else " (nueva)") for k, v in cambio.items()}
-                h.graficar(_barras_cambio(cambio, etiq, f"Asientos frente a {ly_txt}"))
+                h.graficar(_barras_cambio(cambio, etiq))
         with c2:
             st.markdown(f"#### Quién ganó o perdió cuota frente a {ly_txt}")
             cambio = t['d_cuota'].round(1)
@@ -721,7 +722,7 @@ def resumen_ultimo_mes(h, filtrar, f_min, f_max, rc, cuota_argentina=True):
                 st.caption("Las cuotas no cambiaron.")
             else:
                 etiq = {k: f"{v:+.1f} pp".replace(".", ",") for k, v in cambio.items()}
-                h.graficar(_barras_cambio(cambio, etiq, f"Puntos de cuota de pasajeros frente a {ly_txt}"))
+                h.graficar(_barras_cambio(cambio, etiq))
         st.caption("Las 8 aerolíneas con el cambio más grande. Asientos: diferencia de asientos ofrecidos (entre paréntesis, en %). "
                    "Cuota: puntos porcentuales de participación en los pasajeros.")
 
