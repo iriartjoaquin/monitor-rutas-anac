@@ -28,6 +28,7 @@ import zipfile
 from datetime import date
 
 import pandas as pd
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 from playwright.sync_api import sync_playwright
 
 URL = "https://tableros.yvera.tur.ar/conectividad/"
@@ -104,6 +105,10 @@ def validar(df_nuevo, df_actual, max_tablero, columnas):
     return problemas
 
 
+class TableroBloqueado(Exception):
+    """El tablero no arrancó para el navegador automático (desde dic-2026, el control de Cloudflare de SINTA)."""
+
+
 def descargar(destino, base):
     """Abre el tablero, aplica los filtros y descarga el CSV. Devuelve la fecha máxima disponible."""
     with sync_playwright() as p:
@@ -111,8 +116,14 @@ def descargar(destino, base):
         ctx = browser.new_context(accept_downloads=True, locale="es-AR")
         page = ctx.new_page()
         page.set_default_timeout(120_000)
-        page.goto(URL, wait_until="domcontentloaded")
-        page.wait_for_function("window.Shiny && Shiny.shinyapp && Shiny.shinyapp.config && Shiny.shinyapp.config.sessionId")
+        resp = page.goto(URL, wait_until="domcontentloaded")
+        try:
+            page.wait_for_function("window.Shiny && Shiny.shinyapp && Shiny.shinyapp.config && Shiny.shinyapp.config.sessionId")
+        except PlaywrightTimeout:
+            detalle = (f"respuesta {resp.status if resp else '?'}, cf-mitigated: "
+                       f"{resp.headers.get('cf-mitigated') if resp else '?'}, título de la página: «{page.title()}»")
+            browser.close()
+            raise TableroBloqueado(detalle)
         page.evaluate("[...document.querySelectorAll('.nav a')].find(a => /CONECTIVIDAD$/i.test(a.innerText.trim())).click()")
         page.wait_for_function("document.querySelector('#fecha_conec') && jQuery('#agrup3')[0] && jQuery('#agrup3')[0].selectize")
 
@@ -147,6 +158,15 @@ def descargar(destino, base):
 
 
 def main():
+    try:
+        return actualizar()
+    except TableroBloqueado as e:
+        print(f"El tablero de SINTA no arrancó en 2 minutos ({e}). Se toma como bloqueado: no se descarga nada.")
+        marcar_salida(changed="false", bloqueado="true")
+        return 0
+
+
+def actualizar():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tipo", choices=sorted(BASES), default="cabotaje")
     ap.add_argument("--forzar", action="store_true")

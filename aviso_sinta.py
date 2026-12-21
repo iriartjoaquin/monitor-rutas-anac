@@ -1,13 +1,12 @@
 """
-Chequeo para cuando el tablero de SINTA no deja entrar al robot (solo librería estándar).
+Aviso para cuando el tablero de SINTA no deja entrar al robot (solo librería estándar).
 
-Desde el 11/12/2026 el tablero tiene un control de seguridad de Cloudflare que frena a los programas. Este script:
-  1. Se fija si el tablero bloquea (responde 403 con el encabezado "cf-mitigated: challenge"). Si no bloquea, el
-     robot sigue con la descarga automática de siempre: si Turismo saca el control, todo vuelve a ser automático solo.
-  2. Si bloquea, se fija si ANAC ya publicó el mes que falta. SINTA se arma con registros de ANAC y suele salir
-     casi al mismo tiempo, así que es la señal para avisar que hay que bajar SINTA a mano (un aviso por mes).
+Desde el 11/12/2026 el tablero tiene un control de seguridad de Cloudflare que frena al navegador automático.
+Cuando el paso de descarga (actualizar_zip.py) lo detecta, el workflow corre este script, que se fija si ANAC ya
+publicó el mes que falta. SINTA se arma con registros de ANAC y suele salir casi al mismo tiempo, así que es la señal
+para avisar que hay que bajar SINTA a mano (el workflow manda un solo aviso por mes).
 
-Escribe en GITHUB_OUTPUT: bloqueado, anac_listo y mes_txt, y deja el texto del aviso en aviso_sinta.md.
+Escribe en GITHUB_OUTPUT: anac_listo y mes_txt, y deja el texto del aviso en aviso_sinta.md.
 Uso: python aviso_sinta.py [--hoy AAAA-MM-DD]   (--hoy es solo para pruebas)
 """
 import argparse
@@ -16,14 +15,12 @@ import io
 import json
 import os
 import time
-import urllib.error
 import urllib.request
 from datetime import date, datetime
 
 from actualizar_jetsmart import API, API_TRANSPORTE
 from verificar_zip import fin_mes_anterior, ultima_fecha_zip
 
-TABLERO = "https://tableros.yvera.tur.ar/conectividad/"
 ZIPS = ("conectividad_aerea.zip", "internacional_america.zip")
 CABECERA = {"User-Agent": "monitor-rutas-anac"}
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre',
@@ -36,19 +33,6 @@ def marcar_salida(**kv):
         with open(ruta, "a", encoding="utf-8") as f:
             for k, v in kv.items():
                 f.write(f"{k}={v}\n")
-
-
-def tablero_bloqueado():
-    """True si el tablero frena a los programas con el control de Cloudflare. Ante cualquier otro problema devuelve
-    False, así el paso de descarga corre y, si falla, el error real queda a la vista."""
-    try:
-        with urllib.request.urlopen(urllib.request.Request(TABLERO, headers=CABECERA), timeout=60):
-            return False
-    except urllib.error.HTTPError as e:
-        return e.code == 403 and e.headers.get("cf-mitigated", "").lower() == "challenge"
-    except Exception as e:  # noqa: BLE001
-        print(f"No se pudo consultar el tablero ({e}); se intenta la descarga igual.")
-        return False
 
 
 def recurso_anac(anio):
@@ -111,17 +95,11 @@ def main():
     args = ap.parse_args()
     hoy = date.fromisoformat(args.hoy) if args.hoy else date.today()
 
-    if not tablero_bloqueado():
-        print("El tablero deja entrar al robot: sigue la descarga automática.")
-        marcar_salida(bloqueado="false")
-        return 0
-
-    print("El tablero de SINTA frena al robot (control de Cloudflare). No se intenta la descarga.")
     esperada = fin_mes_anterior(hoy)
     mes_txt = f"{MESES[esperada.month - 1]} {esperada.year}"
     if all((ultima_fecha_zip(z) or date.min) >= esperada for z in ZIPS):
         print(f"Las dos bases ya llegan al {esperada}: no hace falta avisar.")
-        marcar_salida(bloqueado="true", anac_listo="false", mes_txt=mes_txt)
+        marcar_salida(anac_listo="false", mes_txt=mes_txt)
         return 0
 
     listo = anac_tiene_mes(esperada.year, esperada.month)
@@ -129,7 +107,7 @@ def main():
     if listo:
         with open("aviso_sinta.md", "w", encoding="utf-8") as f:
             f.write(texto_aviso(mes_txt))
-    marcar_salida(bloqueado="true", anac_listo="true" if listo else "false", mes_txt=mes_txt)
+    marcar_salida(anac_listo="true" if listo else "false", mes_txt=mes_txt)
     return 0
 
 

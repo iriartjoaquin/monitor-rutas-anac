@@ -28,8 +28,8 @@ y mirando la página en el navegador.
 - **Agente mensual**: `.github/workflows/actualizar_datos.yml` corre todos los días del 10 al 28 de cada mes. Baja los datos nuevos, actualiza
   `novedades.json` y abre un issue "✈️ Qué cambió en …", que GitHub manda por mail al dueño del repositorio (un aviso por mes).
 - **Bloqueo de SINTA (desde el 11/12/2026)**: el tablero tiene un control de seguridad de Cloudflare que frena al robot
-  (falla en "Actualizar cabotaje… desde el tablero de SINTA" por timeout). No intentar saltearlo. El robot lo detecta con
-  `aviso_sinta.py`: si el tablero bloquea, no intenta la descarga; cuando ANAC publica el mes que falta, abre un solo issue
+  (el tablero no arranca para Playwright). No intentar saltearlo. `actualizar_zip.py` lo detecta (si el tablero no arranca
+  en 2 minutos, marca `bloqueado=true` y no falla) y `aviso_sinta.py`, cuando ANAC publica el mes que falta, abre un solo issue
   "🔐 Falta bajar <mes> de SINTA" (llega por mail). Si Turismo saca el control, vuelve solo a la descarga automática.
   Para bajarlo: abrir el tablero en el Chrome del dueño con Claude in Chrome, el dueño pasa la verificación (Claude no la pasa),
   y se bajan los dos CSV con los mismos filtros que `descargar()` en `actualizar_zip.py`. Se cargan en local:
