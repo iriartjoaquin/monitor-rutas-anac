@@ -5,17 +5,18 @@ import streamlit as st
 
 GENERAL = """
 **¿Qué es esto?** Un monitor de los vuelos de pasajeros de Argentina con los datos oficiales de SINTA
-(Ministerio de Turismo), que salen de los registros de ANAC. Tiene dos secciones, que elegís con los botones de arriba:
+(Ministerio de Turismo), que salen de los registros de ANAC. Tiene tres secciones, que elegís con los botones de arriba:
 
 - **✈️ Cabotaje:** vuelos dentro de Argentina.
 - **🌎 Internacional – América:** vuelos entre Argentina y el resto de América, de aerolíneas argentinas y extranjeras.
+- **💲 Precios:** cómo cambió el precio de los pasajes aéreos frente a la inflación, con datos de la Ciudad de Buenos Aires.
 
-**¿De cuándo son los datos?** Desde enero de 2017 hasta el último mes que publicó la fuente (figura en la etiqueta
+**¿De cuándo son los datos de vuelos?** Desde enero de 2017 hasta el último mes que publicó la fuente (figura en la etiqueta
 📅 de cada sección). Se actualizan solos todos los meses: la fuente publica entre el 10 y el 20 de cada mes el mes anterior,
 así que siempre hay un mes y medio de atraso. Los datos se compararon contra los registros propios de ANAC y coinciden con
 menos de 1% de diferencia.
 
-**🆕 Qué cambió.** Arriba de cada sección, antes de los filtros, hay un resumen fijo del último mes publicado para todo el
+**🆕 Qué cambió.** Arriba de Cabotaje y de Internacional, antes de los filtros, hay un resumen fijo del último mes publicado para todo el
 mercado: pasajeros, asientos y ocupación contra el mismo mes del año anterior, las aerolíneas y rutas que más se movieron, y
 quién empezó o dejó de volar cada ruta contra el mes anterior. Es lo primero para mirar cuando salen datos nuevos.
 
@@ -116,14 +117,34 @@ Los demás filtros se aplican recién al tocar **🔍 Buscar vuelos**; si cambia
 **Para tener en cuenta**
 - **JetSMART** aparece separada en **JetSMART Argentina** (cuenta como argentina) y **JetSMART Chile**, con datos de ANAC.
 - La fuente **no tiene** tarifas, número de vuelo, tipo de avión, conexiones de los pasajeros ni la programación futura:
-  todo lo que ves es lo que ya voló.
+  todo lo que ves es lo que ya voló. La evolución general de los precios está en la sección **💲 Precios**.
 """
 
+PRECIOS = """
+Esta sección no tiene filtros: se abre con los datos a la vista.
 
-def mostrar_manual(internacional):
+- **Las tarjetas de arriba** comparan el último mes publicado con el mes anterior y con un año atrás, y ponen al lado la inflación.
+- **¿Volar está más caro o más barato?** muestra el precio de los pasajes descontando la inflación. 100 = promedio de 2017.
+- **Pasajes contra inflación** compara cuánto subió cada uno contra el mismo mes del año anterior.
+- **Año por año** resume lo mismo en una tabla, y abajo podés descargar la serie completa.
+
+**Para tener en cuenta**
+- Es un **índice**: dice cuánto cambió el precio, no cuánto sale un pasaje. No hay valores en pesos, por ruta ni por aerolínea.
+- Mide lo que pagan los hogares de la Ciudad de Buenos Aires y no separa cabotaje de internacional.
+- Conviene mirar la comparación contra **un año atrás**: de un mes al otro, el precio se mueve mucho por la temporada.
+- Son precios pasados: no hay precios futuros.
+"""
+
+GUIAS = {'cabotaje': ("✈️ Cómo usar Cabotaje", CABOTAJE),
+         'internacional': ("🌎 Cómo usar Internacional – América", INTERNACIONAL),
+         'precios': ("💲 Cómo usar Precios", PRECIOS)}
+
+
+def mostrar_manual(seccion):
+    titulo, guia = GUIAS[seccion]
     with st.expander("📖 ¿Primera vez? Cómo usar el monitor"):
         st.markdown(GENERAL)
         st.markdown("---")
-        st.markdown("#### " + ("🌎 Cómo usar Internacional – América" if internacional else "✈️ Cómo usar Cabotaje"))
-        st.markdown(INTERNACIONAL if internacional else CABOTAJE)
-        st.caption("La otra sección tiene su propia guía: cambiá de sección con los botones de arriba.")
+        st.markdown(f"#### {titulo}")
+        st.markdown(guia)
+        st.caption("Las otras secciones tienen su propia guía: cambiá de sección con los botones de arriba.")

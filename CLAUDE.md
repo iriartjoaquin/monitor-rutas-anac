@@ -37,6 +37,10 @@ y mirando la página en el navegador.
   (mismos controles que la descarga automática; el orden de las columnas no importa). Después se suben los zips (con permiso)
   y se corre el robot con `gh workflow run actualizar_datos.yml -f aviso=true`, que separa JetSMART, calcula "Qué cambió"
   y manda el mail sin pasar por el tablero.
+- **Precios** (`?seccion=precios`): índice "Transporte de pasajeros por aire" y nivel general del IPC de la Ciudad de Buenos Aires
+  (IPCBA, Instituto de Estadística y Censos de la Ciudad). Es un índice general mensual: no hay pesos, rutas ni aerolíneas, y la fuente no dice
+  cuánto pesan cabotaje e internacional. De abril a octubre de 2020 repite el mismo valor (sin vuelos): esos meses no se muestran.
+  Se actualiza con `python actualizar_precios.py`; **todavía no está en el robot mensual**. No hay fuente pública de precios pasados por ruta.
 - **Regla**: la página nunca inventa ni simula datos. Si no hay base, muestra un error.
 
 ## Estructura
@@ -45,6 +49,9 @@ y mirando la página en el navegador.
 |---|---|
 | `app.py` | Página principal: encabezado, selector de sección, toda la sección de cabotaje y utilidades compartidas (`UTILES`) |
 | `internacional.py` | Sección Internacional – América (carga, separación de JetSMART y página) |
+| `precios.py` | Sección Precios (pasajes aéreos contra inflación) |
+| `actualizar_precios.py` | Baja los índices del IPCBA, controla y escribe `precios_aereos.csv` |
+| `probar_precios_rutas.py` | **Prueba, sin publicar**: precios futuros de 10 rutas desde Google Flights (SerpApi). Clave en `clave_serpapi.txt` y resultados en `prueba_precios/`, los dos fuera de Git. Lo corre la tarea de Windows "Monitor de rutas - precios" los lunes a las 10 (desde el 28/12/2026; anota en `prueba_precios/registro.txt`). No mostrar en la página sin confirmar con SerpApi que se puede |
 | `datos.py` | Lectura y limpieza de la base de cabotaje, sin Streamlit (la usan la página y el agente) |
 | `novedades.py` / `generar_novedades.py` | Cálculo de "Qué cambió" y su guardado en `novedades.json` y `novedades_mail.md` |
 | `mapas.py` | Mapa de rutas (Plotly Scattermap) |

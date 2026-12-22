@@ -9,6 +9,7 @@ import zipfile
 from types import SimpleNamespace
 
 import internacional
+import precios
 from datos import *  # constantes de aeropuertos y lectura de la base
 import mapas
 from manual import mostrar_manual
@@ -82,7 +83,7 @@ div[data-testid="stColumn"]:has(div[data-testid="stMetric"]) { container-type: i
 /* El número se achica según el ancho de la tarjeta, así siempre se ve completo */
 div[data-testid="stMetricValue"] { color: #0f172a; font-weight: 700; font-size: clamp(0.9rem, 12cqw, 2.25rem); line-height: 1.2; }
 div[data-testid="stMetricValue"] > div { overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
-div[data-testid="stMetricLabel"] *, div[data-testid="stMetricDelta"] * { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+[data-testid="stMetricLabel"] *, div[data-testid="stMetricDelta"] * { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
 
 /* Pestañas */
 button[data-baseweb="tab"] { font-weight: 600; padding: .7rem .8rem; }
@@ -393,17 +394,19 @@ def cargar_base_repositorio(ruta, modificado):
 st.markdown(
     '<div class="hero">'
     '<h1>✈️ Monitor de Rutas Aéreas de Argentina</h1>'
-    '<p>Vuelos de cabotaje y conexiones con el resto de América, con estadísticas oficiales de SINTA (Turismo) y ANAC.</p>'
+    '<p>Vuelos de cabotaje y conexiones con el resto de América, con estadísticas oficiales de SINTA (Turismo) y ANAC. '
+    'Precios de los pasajes, según el Instituto de Estadística de la Ciudad de Buenos Aires.</p>'
     '</div>',
     unsafe_allow_html=True
 )
 
 # -------------------------------------------------------------
-# SELECTOR DE SECCIÓN: cabotaje o internacional (América)
+# SELECTOR DE SECCIÓN: cabotaje, internacional (América) o precios
 # -------------------------------------------------------------
-SECCIONES = ["✈️ Cabotaje", "🌎 Internacional – América"]
+SECCIONES = ["✈️ Cabotaje", "🌎 Internacional – América", "💲 Precios"]
+CLAVES_SECCION = dict(zip(SECCIONES, ['cabotaje', 'internacional', 'precios']))  # lo que va en ?seccion=
 if 'seccion' not in st.session_state:
-    st.session_state['seccion'] = SECCIONES[1] if st.query_params.get('seccion') == 'internacional' else SECCIONES[0]
+    st.session_state['seccion'] = next((s for s, c in CLAVES_SECCION.items() if c == st.query_params.get('seccion')), SECCIONES[0])
 
 
 def _mantener_seccion():
@@ -415,8 +418,8 @@ def _mantener_seccion():
 
 seccion = st.segmented_control("Sección", SECCIONES, key='seccion', on_change=_mantener_seccion,
                                label_visibility='collapsed') or SECCIONES[0]
-st.query_params['seccion'] = 'internacional' if seccion == SECCIONES[1] else 'cabotaje'
-mostrar_manual(internacional=seccion == SECCIONES[1])
+st.query_params['seccion'] = CLAVES_SECCION[seccion]
+mostrar_manual(CLAVES_SECCION[seccion])
 
 def mostrar_busqueda(lugar, describir, criterios):
     """'Mostrando: …' en una línea; si la lista es larga, el detalle completo queda en un desplegable."""
@@ -427,7 +430,7 @@ def mostrar_busqueda(lugar, describir, criterios):
             st.caption(largo)
 
 
-# Utilidades que comparten las dos secciones
+# Utilidades que comparten las secciones
 UTILES = SimpleNamespace(
     graficar=graficar, config_numerica=config_numerica, tabla=tabla, fmt_entero=fmt_entero, fmt_porcentaje=fmt_porcentaje,
     fmt_decimal=fmt_decimal, meses_es=meses_es, sanitizar_fecha=sanitizar_fecha, restar_ano=restar_ano,
@@ -438,6 +441,11 @@ UTILES = SimpleNamespace(
 if seccion == SECCIONES[1]:
     internacional.mostrar(UTILES)
     mostrar_fuentes()
+    st.stop()
+
+if seccion == SECCIONES[2]:
+    precios.mostrar(UTILES)
+    precios.mostrar_fuentes(URL_REPO)
     st.stop()
 
 # -------------------------------------------------------------
