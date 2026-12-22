@@ -7,6 +7,7 @@ Instituto de Estadística y Censos de la Ciudad: filas "Transporte de pasajeros 
 
 Uso:
     python actualizar_precios.py                 # descarga y actualiza si hay algo nuevo
+    python actualizar_precios.py --si-falta      # no baja nada si ya está el mes pasado (así lo corre el robot mensual)
     python actualizar_precios.py --salida X.csv  # escribe en otro archivo (para pruebas)
 """
 import argparse
@@ -14,7 +15,9 @@ import io
 import os
 import re
 import sys
+import time
 import urllib.request
+from datetime import date
 
 import openpyxl
 import pandas as pd
@@ -42,8 +45,20 @@ def marcar_salida(**kv):
 
 def bajar(url):
     pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(pedido, timeout=90) as r:
-        return r.read()
+    for intento in (1, 2, 3):
+        try:
+            with urllib.request.urlopen(pedido, timeout=60) as r:
+                return r.read()
+        except OSError as e:  # incluye los cortes y los errores que devuelve la página
+            print(f"Intento {intento} de 3, no se pudo bajar {url}: {e}")
+            if intento == 3:
+                raise
+            time.sleep(20)
+
+
+def mes_pasado(hoy):
+    """El último mes que puede estar publicado, como "2026-11"."""
+    return f"{hoy.year - 1}-12" if hoy.month == 1 else f"{hoy.year}-{hoy.month - 1:02d}"
 
 
 def bajar_planilla(pagina):
@@ -84,9 +99,14 @@ def validar(nuevo, previo):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--salida", default=SALIDA)
+    ap.add_argument("--si-falta", action="store_true")
     args = ap.parse_args()
 
     previo = pd.read_csv(SALIDA, index_col="mes") if os.path.exists(SALIDA) else None
+    if args.si_falta and previo is not None and previo.index[-1] >= mes_pasado(date.today()):
+        print(f"Los precios ya están hasta {previo.index[-1]}: no hay nada para bajar.")
+        marcar_salida(changed="false")
+        return 0
     actual = bajar_planilla(PAGINA_ACTUAL)
     anterior = previo if previo is not None else bajar_planilla(PAGINA_ANTERIOR)
     if actual.index[0] != EMPALME or (actual.loc[EMPALME] - anterior.loc[EMPALME]).abs().max() > 0.01:

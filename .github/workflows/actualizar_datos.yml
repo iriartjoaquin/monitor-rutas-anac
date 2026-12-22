@@ -155,3 +155,37 @@ jobs:
           fi
           { echo "@${{ github.repository_owner }}"; echo; cat novedades_mail.md; } > cuerpo.md
           gh issue create --title "$TITULO" --body-file cuerpo.md
+
+  # Índice de precios de los pasajes (IPC de la Ciudad de Buenos Aires). Va en un trabajo aparte para que un problema con
+  # los vuelos no frene los precios, ni al revés. Espera al otro para que no guarden los dos a la vez. No manda aviso.
+  precios:
+    needs: actualizar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar código (con lo que haya guardado el trabajo anterior)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # En las corridas diarias no baja nada si ya está el mes pasado; a mano, siempre baja y controla.
+      - name: Actualizar precios de los pasajes (precios_aereos.csv)
+        id: pre
+        run: |
+          pip install pandas==2.2.3 numpy==2.5.4 openpyxl==3.1.5
+          python actualizar_precios.py ${{ github.event_name == 'schedule' && '--si-falta' || '' }}
+
+      - name: Guardar cambios en GitHub
+        if: steps.pre.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add precios_aereos.csv
+          git commit -m "Actualización automática de datos: precios de los pasajes hasta ${{ steps.pre.outputs.ultimo_mes }}"
+          git push

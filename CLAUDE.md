@@ -40,7 +40,7 @@ y mirando la página en el navegador.
 - **Precios** (`?seccion=precios`): índice "Transporte de pasajeros por aire" y nivel general del IPC de la Ciudad de Buenos Aires
   (IPCBA, Instituto de Estadística y Censos de la Ciudad). Es un índice general mensual: no hay pesos, rutas ni aerolíneas, y la fuente no dice
   cuánto pesan cabotaje e internacional. De abril a octubre de 2020 repite el mismo valor (sin vuelos): esos meses no se muestran.
-  Se actualiza con `python actualizar_precios.py`; **todavía no está en el robot mensual**. No hay fuente pública de precios pasados por ruta.
+  Lo actualiza el robot mensual en un trabajo aparte (`precios`), que corre después del de los vuelos aunque ese falle y no manda aviso; a mano, `python actualizar_precios.py`. No hay fuente pública de precios pasados por ruta.
 - **Regla**: la página nunca inventa ni simula datos. Si no hay base, muestra un error.
 
 ## Estructura
@@ -58,7 +58,7 @@ y mirando la página en el navegador.
 | `manual.py` | Desplegable "¿Primera vez?" con el manual de uso |
 | `actualizar_zip.py`, `verificar_zip.py`, `actualizar_jetsmart.py` | Scripts del agente mensual (descarga con Playwright y controles) |
 | `aviso_sinta.py` | Detecta el bloqueo de SINTA y avisa cuando ANAC publicó el mes, para bajarlo a mano |
-| `*.zip`, `jetsmart_operador.csv`, `novedades.json` | Datos. Los genera el agente; no se editan a mano |
+| `*.zip`, `jetsmart_operador.csv`, `novedades.json`, `precios_aereos.csv` | Datos. Los genera el agente; no se editan a mano |
 | `.streamlit/config.toml` | Tema de colores |
 
 ## No tocar sin preguntar
@@ -66,7 +66,7 @@ y mirando la página en el navegador.
 - **Los archivos de datos** (`*.zip`, `jetsmart_operador.csv`, `novedades.json`): solo los actualiza el agente.
 - **El workflow** `.github/workflows/actualizar_datos.yml`: horarios, permisos y el aviso por mail.
 - **Versiones fijas** en `requirements.txt` (streamlit 1.65.0, plotly 7.1.0, pandas 2.2.3) y en el workflow (las mismas, más numpy 2.5.4 y
-  playwright 1.64.1). Si cambia una, hay que cambiarla en los dos lados.
+  playwright 1.64.1 y openpyxl 3.1.5). Si cambia una, hay que cambiarla en los dos lados.
 - **Hacer `git push`**: publica la página al instante. Preguntar antes, salvo que me lo hayas pedido.
 - **El alcance**: cabotaje más internacional dentro de América, datos desde 2017.
 - **Decisiones ya tomadas**:
